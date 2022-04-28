@@ -6,7 +6,11 @@ Eg.
 /api/tyonumero/ or
 /api/tyonumero/state
 
+I really should just convert this whole thing to GraphQL...
+
 ## Categorys
+
+### HTTP GET
 * tyonumero
     * /
       > Returns tyonumero object 
@@ -17,4 +21,31 @@ Eg.
     * vaiheANDhenkilo
       > Returns currently registered persons and kuormitusryhmät
 * tyojono
-* fileupload
+    * jono/:id
+      > Gets tyojono by user id
+    * regex/:id
+      > Regex search database by tyonumero
+
+### HTTP POST
+Set content-type/json header
+
+* tyonumero
+    * update
+      > Post following in request body  idtyonumero, column, value
+      > idtyonumero is just tyonumero to update
+      > column is the column we are updating
+      > value is the new value
+    * post
+      > This route is used to add work into workque
+      > requst body info, krTunnus, tavoiteaika, varattuaika, tila, krNimi, idhenkilo, idvaihe 
+      > These are found in db
+    * deletetask
+      > request body idtehtava
+* tyojono
+    * log
+      > logs hours
+      > request body checkedComponents,userInputOBJ
+      > These objects are found in workque modal component
+    * done
+      > request body doneObjects
+      > doneObjects is array of objects which have idNum property
