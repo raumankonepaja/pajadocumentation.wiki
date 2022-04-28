@@ -49,3 +49,16 @@ Set content-type/json header
     * done
       > request body doneObjects
       > doneObjects is array of objects which have idNum property
+
+
+
+***
+# File structure
+Most of the routes follow the same kind of structure
+
+Routes folder is the access or registration point which pass the request along to controllers folder which contains the business logic.
+Models folder contains SQL statements in functions for easier re-using.
+SQL connection is defined in db.js and to use that connection, just import it.
+
+
+
